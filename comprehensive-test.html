@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Comprehensive Testing - Thai HR Salary Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .test-console {
+            background: #1a1a1a;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+            border-radius: 5px;
+            height: 400px;
+            overflow-y: auto;
+            margin: 20px 0;
+        }
+        .test-controls {
+            margin: 20px 0;
+        }
+        .hidden-testing-form {
+            display: none;
+        }
+        .test-status {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: #fff;
+            border: 2px solid #007bff;
+            border-radius: 5px;
+            padding: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <!-- Test Status Indicator -->
+    <div id="testStatus" class="test-status">
+        <div id="statusText">🧪 Ready to Test</div>
+        <div id="progressBar" class="progress mt-2" style="height: 5px;">
+            <div class="progress-bar" role="progressbar" style="width: 0%"></div>
+        </div>
+    </div>
+
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">🧪 Comprehensive Testing Suite</h1>
+        <h2 class="text-center text-muted mb-4">Thai HR Salary Calculator - TEST-COMPREHENSIVE-001</h2>
+        
+        <!-- Test Controls -->
+        <div class="test-controls text-center">
+            <button id="runTests" class="btn btn-success btn-lg me-3">
+                🚀 Run All Tests
+            </button>
+            <button id="clearConsole" class="btn btn-secondary me-3">
+                🗑️ Clear Console
+            </button>
+            <button id="exportResults" class="btn btn-info">
+                📊 Export Results
+            </button>
+        </div>
+
+        <!-- Test Categories Status -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">📊 Test Categories</h5>
+                        <ul class="list-unstyled" id="categoryStatus">
+                            <li>🔍 Data Integrity: <span class="badge bg-secondary">Pending</span></li>
+                            <li>💼 Business Logic: <span class="badge bg-secondary">Pending</span></li>
+                            <li>🎨 UI/UX: <span class="badge bg-secondary">Pending</span></li>
+                            <li>⚡ Performance: <span class="badge bg-secondary">Pending</span></li>
+                            <li>🔒 Security: <span class="badge bg-secondary">Pending</span></li>
+                            <li>🌐 Cross-Browser: <span class="badge bg-secondary">Pending</span></li>
+                            <li>🇹🇭 Localization: <span class="badge bg-secondary">Pending</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">🎯 Success Criteria</h5>
+                        <ul class="list-unstyled">
+                            <li>✅ 100% test pass rate</li>
+                            <li>✅ Calculations accurate to 2 decimals</li>
+                            <li>✅ Response times < 100ms</li>
+                            <li>✅ Browser compatibility (90+)</li>
+                            <li>✅ Thai localization support</li>
+                            <li>✅ Security validation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test Console -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">📟 Test Console</h5>
+            </div>
+            <div class="card-body p-0">
+                <div id="testConsole" class="test-console">
+                    🚀 Thai HR Salary Calculator - Comprehensive Testing Suite
+                    📋 PRP: TEST-COMPREHENSIVE-001
+                    🎯 7 Test Dimensions | 814+ Data Records | Multi-Browser Support
+                    ═══════════════════════════════════════════════════════════════
+                    
+                    Click "Run All Tests" to begin comprehensive validation...
+                </div>
+            </div>
+        </div>
+
+        <!-- Hidden form elements for testing (matches actual application) -->
+        <div class="hidden-testing-form">
+            <form id="salaryCalcForm">
+                <select class="form-select" id="dateEffectiveSelect" required>
+                    <option value="" selected>เลือกวันที่มีผลบังคับใช้</option>
+                    <option value="1/5/2024">1 พฤษภาคม 2567</option>
+                    <option value="1/5/2025">1 พฤษภาคม 2568</option>
+                </select>
+                
+                <input class="form-check-input" type="radio" name="eduInstitute" 
+                       id="eduDomestic" value="ในประเทศ" checked>
+                <input class="form-check-input" type="radio" name="eduInstitute" 
+                       id="eduForeign" value="ต่างประเทศ">
+                
+                <select class="form-select" id="degreeSelect" required disabled>
+                    <option value="">เลือกวุฒิการศึกษาที่บรรจุ หรือวุฒิในตำแหน่งปัจจุบัน</option>
+                </select>
+                
+                <label for="currentSalary" class="form-label" id="salaryLabel">อัตราเงินเดือน</label>
+                <input type="number" class="form-control" id="currentSalary" 
+                       placeholder="ระบุอัตราเงินเดือนปัจจุบัน" required>
+                
+                <button type="submit" class="btn btn-primary">ตกลง</button>
+            </form>
+            <div id="result"></div>
+        </div>
+
+        <!-- Test Results Summary -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">📈 Test Results Summary</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="testSummary">
+                            <p class="text-muted">Test results will appear here after running the test suite...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+    
+    <!-- Application Scripts -->
+    <script src="script.js"></script>
+    
+    <!-- Test Runner -->
+    <script src="test-runner.js"></script>
+    
+    <script>
+        // Enhanced UI for test runner
+        let testConsole = document.getElementById('testConsole');
+        let originalConsoleLog = console.log;
+        let originalConsoleError = console.error;
+        
+        // Override console methods to display in UI
+        console.log = function(...args) {
+            originalConsoleLog.apply(console, arguments);
+            const message = args.join(' ');
+            testConsole.innerHTML += '\n' + message;
+            testConsole.scrollTop = testConsole.scrollHeight;
+        };
+        
+        console.error = function(...args) {
+            originalConsoleError.apply(console, arguments);
+            const message = args.join(' ');
+            testConsole.innerHTML += '\n' + message;
+            testConsole.scrollTop = testConsole.scrollHeight;
+        };
+        
+        // Update category status badges
+        function updateCategoryStatus(category, status) {
+            const categoryMap = {
+                'dataIntegrity': '🔍 Data Integrity',
+                'businessLogic': '💼 Business Logic', 
+                'ui': '🎨 UI/UX',
+                'performance': '⚡ Performance',
+                'security': '🔒 Security',
+                'crossBrowser': '🌐 Cross-Browser',
+                'localization': '🇹🇭 Localization'
+            };
+            
+            const categoryList = document.getElementById('categoryStatus');
+            const categoryName = categoryMap[category];
+            if (categoryName) {
+                const listItems = categoryList.querySelectorAll('li');
+                listItems.forEach(li => {
+                    if (li.textContent.includes(categoryName.split(' ')[1])) { // Match the main word
+                        const badge = li.querySelector('.badge');
+                        if (badge) {
+                            badge.className = `badge bg-${status === 'running' ? 'warning' : status === 'passed' ? 'success' : status === 'failed' ? 'danger' : 'secondary'}`;
+                            badge.textContent = status === 'running' ? 'Running' : status === 'passed' ? 'Passed' : status === 'failed' ? 'Failed' : 'Pending';
+                        }
+                    }
+                });
+            }
+        }
+
+        // Test control handlers
+        document.getElementById('runTests').addEventListener('click', () => {
+            document.getElementById('statusText').textContent = '🧪 Running Tests...';
+            document.getElementById('runTests').disabled = true;
+            testConsole.innerHTML = '';
+            
+            // Reset all categories to pending
+            const categories = ['dataIntegrity', 'businessLogic', 'ui', 'performance', 'security', 'crossBrowser', 'localization'];
+            categories.forEach(cat => updateCategoryStatus(cat, 'pending'));
+            
+            // Run the comprehensive test suite
+            if (typeof runComprehensiveTests === 'function') {
+                runComprehensiveTests().then(() => {
+                    document.getElementById('statusText').textContent = '✅ Tests Complete';
+                    document.getElementById('runTests').disabled = false;
+                    updateTestSummary();
+                    updateAllCategoryStatus();
+                }).catch((error) => {
+                    document.getElementById('statusText').textContent = '❌ Tests Failed';
+                    document.getElementById('runTests').disabled = false;
+                    console.error('Test suite error:', error);
+                });
+            } else {
+                console.error('Test runner not loaded properly');
+                document.getElementById('runTests').disabled = false;
+            }
+        });
+        
+        document.getElementById('clearConsole').addEventListener('click', () => {
+            testConsole.innerHTML = 'Console cleared...\n';
+        });
+        
+        document.getElementById('exportResults').addEventListener('click', () => {
+            if (window.testResults) {
+                const dataStr = JSON.stringify(window.testResults, null, 2);
+                const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+                
+                const exportFileDefaultName = `test-results-${new Date().toISOString().split('T')[0]}.json`;
+                
+                const linkElement = document.createElement('a');
+                linkElement.setAttribute('href', dataUri);
+                linkElement.setAttribute('download', exportFileDefaultName);
+                linkElement.click();
+            } else {
+                alert('No test results to export. Run tests first.');
+            }
+        });
+        
+        function updateTestSummary() {
+            if (!window.testResults) return;
+            
+            const results = window.testResults;
+            const passRate = results.totalTests > 0 ? 
+                ((results.passed / results.totalTests) * 100).toFixed(2) : 0;
+            
+            let summaryHTML = `
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="text-center">
+                            <h3 class="text-primary">${results.totalTests}</h3>
+                            <p class="mb-0">Total Tests</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center">
+                            <h3 class="text-success">${results.passed}</h3>
+                            <p class="mb-0">Passed</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center">
+                            <h3 class="text-danger">${results.failed}</h3>
+                            <p class="mb-0">Failed</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center">
+                            <h3 class="text-info">${passRate}%</h3>
+                            <p class="mb-0">Pass Rate</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            if (results.issues.length > 0) {
+                summaryHTML += `
+                    <div class="mt-4">
+                        <h6>🚨 Issues Found:</h6>
+                        <ul class="list-group">
+                `;
+                results.issues.forEach((issue, index) => {
+                    summaryHTML += `
+                        <li class="list-group-item">
+                            <strong>[${issue.severity}]</strong> ${issue.category}: ${issue.test}
+                            <br><small class="text-muted">${issue.error}</small>
+                        </li>
+                    `;
+                });
+                summaryHTML += '</ul></div>';
+            }
+            
+            document.getElementById('testSummary').innerHTML = summaryHTML;
+        }
+        
+        // Update all category status based on test results
+        function updateAllCategoryStatus() {
+            if (!window.testResults) return;
+            
+            const results = window.testResults;
+            Object.entries(results.categories).forEach(([category, categoryResults]) => {
+                const status = categoryResults.failed > 0 ? 'failed' : 
+                              categoryResults.passed > 0 ? 'passed' : 'pending';
+                updateCategoryStatus(category, status);
+            });
+        }
+        
+        // Make category status update function globally available
+        window.updateCategoryStatus = updateCategoryStatus;
+        
+        // Auto-start message
+        setTimeout(() => {
+            console.log('🔧 Test environment ready');
+            console.log('📋 PRP Implementation: comprehensive-testing.md');
+            console.log('🎯 Testing 7 dimensions with 814+ data records');
+            console.log('Click "Run All Tests" when ready...');
+        }, 1000);
+    </script>
+</body>
+</html>

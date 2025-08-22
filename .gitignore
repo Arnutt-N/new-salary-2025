@@ -1,0 +1,342 @@
+# Thai HR Salary Calculator - .gitignore
+# (This is a visible copy - rename to .gitignore when ready)
+
+# =======================
+# Sensitive Data & Security
+# =======================
+
+# Salary data backups (contain sensitive information)
+**/backup/
+**/backups/
+**/*backup*
+salary_backup_*
+*_backup.json
+*_backup.js
+
+# Personal salary information (never commit personal data)
+personal_salary_*
+employee_data_*
+**/personal/
+**/private/
+
+# API keys and secrets
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+secrets.json
+config/secrets.*
+**/*secret*
+**/*key*
+**/*token*
+
+# =======================
+# Development Environment
+# =======================
+
+# Node.js dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# Python environment (for data conversion scripts)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+
+# Virtual environments
+.pip/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# =======================
+# IDE & Editor Files
+# =======================
+
+# VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# JetBrains IDEs
+.idea/
+*.swp
+*.swo
+*~
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Atom
+.atom/
+
+# =======================
+# Operating System Files
+# =======================
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msm
+*.msp
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# =======================
+# Testing & Coverage
+# =======================
+
+# Test results
+test-results/
+coverage/
+*.lcov
+.nyc_output/
+
+# Jest
+jest.config.js
+jest-coverage/
+
+# Playwright
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Lighthouse reports
+lighthouse-report.*
+
+# =======================
+# Build & Distribution
+# =======================
+
+# Build outputs
+build/
+dist/
+out/
+.next/
+.nuxt/
+
+# Production builds
+*.min.js
+*.min.css
+bundle.*
+
+# Webpack
+.webpack/
+
+# =======================
+# Temporary Files
+# =======================
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+.cache/
+
+# Log files
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# =======================
+# Data Files (Be Careful)
+# =======================
+
+# Large data files (consider Git LFS)
+*.csv
+!research/salaryData20242025.csv  # Allow specific research file
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Excel files (often contain sensitive data)
+*.xlsx
+*.xls
+
+# =======================
+# Documentation Generated
+# =======================
+
+# Auto-generated docs
+docs/build/
+site/
+
+# JSDoc output
+out/
+
+# =======================
+# Performance & Monitoring
+# =======================
+
+# Performance reports
+*.cpuprofile
+*.heapprofile
+*.heapsnapshot
+
+# Chrome DevTools
+*.trace
+
+# =======================
+# Deployment & CI/CD
+# =======================
+
+# Vercel
+.vercel/
+
+# Netlify
+.netlify/
+
+# Docker
+Dockerfile.local
+docker-compose.override.yml
+
+# =======================
+# Project-Specific
+# =======================
+
+# Thai government data exports (if sensitive)
+# govt_export_*
+# official_data_*
+
+# Test salary data with real values
+real_salary_data.*
+production_salary_data.*
+
+# User uploads (if any)
+uploads/
+user_files/
+
+# Analytics data
+analytics/
+tracking/
+
+# Error logs
+error.log
+debug.log
+
+# Claude Code specific
+.claude/
+CLAUDE_updated.md
+
+# =======================
+# Archive & Backup
+# =======================
+
+# Compressed files
+*.zip
+*.rar
+*.7z
+*.tar.gz
+*.tgz
+
+# Archive folders
+archive/
+old/
+deprecated/
+
+# =======================
+# Research & Development
+# =======================
+
+# Research files that might contain sensitive data
+research/sensitive/
+research/personal/
+research/*backup*
+
+# Experimental features
+experimental/
+prototype/
+draft/
+
+# Data analysis outputs
+analysis_output/
+statistics/
+reports/
+
+# =======================
+# Mobile Development
+# =======================
+
+# React Native
+.expo/
+.expo-shared/
+
+# Cordova
+platforms/
+plugins/
+
+# =======================
+# Comments & Notes
+# =======================
+
+# This .gitignore is designed for the Thai HR Salary Calculator
+# Key principles:
+# 1. NEVER commit personal salary data
+# 2. Protect sensitive government information
+# 3. Keep development environment clean
+# 4. Maintain security best practices
+#
+# Always review before committing files with salary information!
+# When in doubt, exclude rather than include.
+
+# =======================
+# INSTRUCTIONS
+# =======================
+# 1. Edit this file as needed
+# 2. When ready, rename this file from "gitignore-visible.txt" to ".gitignore"
+# 3. Delete the old .gitignore if needed
+# 4. This will become your project's gitignore file
+
+examples/
+research/
+
+gitignore-visible.txt

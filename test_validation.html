@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validation Test</title>
+</head>
+<body>
+    <h1>Testing Enhanced UI Controls</h1>
+    <div id="test-results"></div>
+
+    <script>
+        // Test JSON structure validation
+        function testJSONValidation() {
+            fetch('salaryData.json')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    // Validate structure
+                    const required = ['dateEffective', 'eduInstitute', 'degreeFull', 'salaryMin', 'salaryMax'];
+                    const invalid = data.filter(r => required.some(f => !r[f]));
+                    
+                    if (invalid.length > 0) {
+                        console.error('❌ Missing required fields:', invalid.length);
+                        return;
+                    }
+                    
+                    // Validate date formats
+                    const validDates = ['1/5/2024', '1/5/2025'];
+                    const invalidDates = data.filter(r => !validDates.includes(r.dateEffective));
+                    
+                    if (invalidDates.length > 0) {
+                        console.error('❌ Invalid date formats:', invalidDates.length);
+                        return;
+                    }
+                    
+                    // Validate institution types
+                    const validInst = ['ในประเทศ', 'ต่างประเทศ'];
+                    const invalidInst = data.filter(r => !validInst.includes(r.eduInstitute));
+                    
+                    if (invalidInst.length > 0) {
+                        console.error('❌ Invalid institution types:', invalidInst.length);
+                        return;
+                    }
+                    
+                    // Statistics
+                    const domestic2024 = data.filter(r => 
+                        r.dateEffective === '1/5/2024' && r.eduInstitute === 'ในประเทศ');
+                    const foreign2024 = data.filter(r => 
+                        r.dateEffective === '1/5/2024' && r.eduInstitute === 'ต่างประเทศ');
+                    const records2025 = data.filter(r => 
+                        r.dateEffective === '1/5/2025');
+                    
+                    const results = `
+                        <h2>✅ Validation Results</h2>
+                        <p><strong>Total records:</strong> ${data.length}</p>
+                        <p><strong>Domestic 2024:</strong> ${domestic2024.length}</p>
+                        <p><strong>Foreign 2024:</strong> ${foreign2024.length}</p>
+                        <p><strong>Total 2025:</strong> ${records2025.length}</p>
+                        <p><strong>Sample record:</strong></p>
+                        <pre>${JSON.stringify(data[0], null, 2)}</pre>
+                    `;
+                    
+                    document.getElementById('test-results').innerHTML = results;
+                    console.log('✅ All validations passed');
+                })
+                .catch(error => {
+                    document.getElementById('test-results').innerHTML = 
+                        `<h2>❌ Validation Failed</h2><p>Error: ${error.message}</p>`;
+                    console.error('❌ Validation failed:', error);
+                });
+        }
+
+        // Run tests when page loads
+        window.addEventListener('load', testJSONValidation);
+    </script>
+</body>
+</html>
