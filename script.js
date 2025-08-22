@@ -166,7 +166,7 @@ class FormManager {
                 
                 // Initialize Select2 with safe configuration
                 $(select).select2({
-                    placeholder: "เลือกวุฒิการศึกษาที่บรรจุ หรือวุฒิในตำแหน่งปัจจุบัน",
+                    placeholder: "เลือกวุฒิที่บรรจุ หรือวุฒิในตำแหน่งปัจจุบัน",
                     allowClear: true,
                     width: '100%',
                     templateResult: function (data) {
@@ -240,7 +240,7 @@ class FormManager {
 
     disableDegreeSelect() {
         this.elements.degreeSelect.innerHTML = 
-            '<option value="">เลือกวุฒิการศึกษาที่บรรจุ หรือวุฒิในตำแหน่งปัจจุบัน</option>';
+            '<option value="">เลือกวุฒิที่บรรจุ หรือวุฒิในตำแหน่งปัจจุบัน</option>';
         this.elements.degreeSelect.disabled = true;
     }
 
