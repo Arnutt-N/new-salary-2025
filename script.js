@@ -139,7 +139,7 @@ class FormManager {
 
     populateDegreeSelect(qualifications) {
         const select = this.elements.degreeSelect;
-        select.innerHTML = '<option value="">เลือกวุฒิการศึกษาที่บรรจุ หรือวุฒิในตำแหน่งปัจจุบัน</option>';
+        select.innerHTML = '<option value="">เลือกวุฒิที่บรรจุ หรือวุฒิในตำแหน่งปัจจุบัน</option>';
         
         qualifications.forEach(qual => {
             const option = document.createElement('option');
