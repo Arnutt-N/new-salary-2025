@@ -21,7 +21,8 @@
       "Bash(dir:*)",
       "Bash(git -C \"D:\\00 hrProject\\new-salary-2025\" status)",
       "Bash(git push:*)",
-      "Bash(git -C \"D:\\00 hrProject\\new-salary-2025\" add .)"
+      "Bash(git -C \"D:\\00 hrProject\\new-salary-2025\" add .)",
+      "Bash(git --version)"
     ],
     "deny": []
   }
